@@ -1,4 +1,4 @@
-# Pradyun Kotcherelakota, Portfolio
+# Pradyun Kotcherelakota Portfolio
 
 Personal developer portfolio for Pradyun Kotcherelakota, an AI engineer building
 reliable LLM systems with a domain moat in cancer genomics.
