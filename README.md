@@ -71,50 +71,10 @@ public/
   deploy.yml        Build the static export and publish to GitHub Pages
 ```
 
-## Local development
-
-```bash
-npm install
-npm run dev      # http://localhost:3000
-```
-
-Other scripts:
-
-```bash
-npm run build    # static export to ./out
-npm run lint
-```
-
-## Deployment
-
-Pushing to `main` triggers `.github/workflows/deploy.yml`, which runs
-`next build` (static export to `out/`) and publishes it to GitHub Pages. The
-repo is configured as a user site (`AvyaktKota.github.io`), so it serves at the
-domain root with no `basePath`.
-
-To deploy manually, run the workflow from the Actions tab, or push any commit to
-`main`.
-
-## Customization
-
-- **Identity and links:** edit `lib/site.ts`.
-- **Flagship projects:** edit `lib/projects.ts` (add a `repo` or `demo` URL to
-  flip a card from its "Building" state to live links).
-- **Other work grid:** driven automatically by public repos under the
-  `githubUser` set in `lib/site.ts`.
-
-### Regenerating the social image
-
-`public/og.png` is a static snapshot so GitHub Pages serves it with the correct
-`image/png` content type. If the name or positioning line changes, regenerate it
-by temporarily restoring a `next/og` image route, running `npm run build`, and
-copying the generated image over `public/og.png`.
 
 ## Accessibility and performance
 
 - Mobile-first and responsive.
-- `prefers-reduced-motion` is honored everywhere: Lenis, Framer Motion, and the
-  WebGL hero all fall back to static states.
 - The WebGL hero is lazy-loaded and its render loop parks when off-screen; the
   device pixel ratio is clamped to protect fill rate.
 
