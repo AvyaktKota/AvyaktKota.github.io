@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    /* Lenis drives smooth scrolling; keep the native fallback sensible. */
+    scroll-behavior: smooth;
+  }
+
+  /* When Lenis is active it manages scroll; disable native smoothing to avoid
+     fighting it. The provider adds .lenis to <html>. */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  body {
+    @apply bg-canvas text-ink font-sans antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Visible, consistent keyboard focus across the whole site. */
+  :focus-visible {
+    @apply outline-none ring-2 ring-accent ring-offset-2 ring-offset-canvas rounded-sm;
+  }
+
+  ::selection {
+    background: theme("colors.accent");
+    color: theme("colors.canvas");
+  }
+
+  /* Honor reduced-motion globally: kill animations/transitions and smoothing. */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /* Faint technical grid backdrop used behind sections. */
+  .tech-grid {
+    background-image:
+      linear-gradient(to right, theme("colors.line") 1px, transparent 1px),
+      linear-gradient(to bottom, theme("colors.line") 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(
+      ellipse 80% 60% at 50% 0%,
+      black 30%,
+      transparent 75%
+    );
+  }
+
+  /* Mono eyebrow label used above section headings. */
+  .eyebrow {
+    @apply font-mono text-xs uppercase tracking-[0.2em] text-accent;
+  }
+}
