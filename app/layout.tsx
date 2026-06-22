@@ -51,12 +51,23 @@ export const metadata: Metadata = {
     description:
       "AI engineer building reliable LLM systems, with a domain moat in cancer genomics.",
     siteName: site.name,
+    // Static PNG (proper image/png content-type on GitHub Pages). Resolved to
+    // an absolute URL via metadataBase. To regenerate, see public/og.png.
+    images: [
+      {
+        url: "/og.png",
+        width: 1200,
+        height: 630,
+        alt: `${site.name}, AI Engineer building reliable LLM systems`,
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: `${site.name} | AI Engineer`,
     description:
       "AI engineer building reliable LLM systems, with a domain moat in cancer genomics.",
+    images: ["/og.png"],
   },
   robots: { index: true, follow: true },
 };

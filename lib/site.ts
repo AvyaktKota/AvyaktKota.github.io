@@ -20,5 +20,7 @@ export const site = {
   linkedin: "https://www.linkedin.com/in/pradyunk",
   email: "akotcherelakota@ucsd.edu",
   resume: "/resume.pdf",
-  url: "https://pradyun.dev",
+  // Public site URL. Used as metadataBase to resolve absolute OG/canonical URLs,
+  // so it must match where the site is actually served.
+  url: "https://avyaktkota.github.io",
 } as const;
